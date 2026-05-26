@@ -131,4 +131,138 @@ job:
 
 ## 6. 최종 산출물
 
-(8단계 완료 후 추가 예정)
+### 6-1. 제안서 사이트 URL
+https://proposal-router.claude-ai-b27.workers.dev/proposal-exhibition-booth-finder-app/
+
+### 6-2. 지원 금액
+6,800,000원 (VAT 별도, 클라이언트 예상 8,000,000원의 85%)
+
+### 6-3. 지원 기간
+45일 (계약 체결 후 즉시 착수)
+
+### 6-4. 클라이언트 질문 답변
+공고 본문에 클라이언트가 별도로 제시한 질문 없음 (모집 요건만 명시).
+
+### 6-5. 지원 내용 (전체 텍스트)
+
+```
+안녕하세요, 행사장 주변과 전시장내 전시부스 위치 찾기 앱 프런트 개발 프로젝트에 지원합니다.
+
+본 프로젝트에 대한 상세 제안서(견적서, 공수계산서, PRD, 일정, 포트폴리오)를 별도 페이지로 준비하였습니다. 아래 링크에서 확인해 주시면 감사하겠습니다.
+▶ 제안서 상세 페이지: https://proposal-router.claude-ai-b27.workers.dev/proposal-exhibition-booth-finder-app/
+▶ 위시켓 포트폴리오: https://www.wishket.com/partners/p/blueverse1/
+
+---
+
+<프로젝트 진행 제안>
+
+■ 프로젝트 분석
+- Flutter 기반 모바일 앱 프론트엔드만 수행 (기획·디자인·BE는 클라이언트 제공)
+- 6개 핵심 영역: 회원/공통, 지도/측위(GPS+BLE), 부스/알림, 챗봇 UI, 인앱 결제, 비콘 H/W 어드바이스
+- 1순위 산출물 완성도 + 2순위 일정 준수 충족을 위해 5단계 마일스톤 분리 검수 제안
+- 비콘 단말기 부착 일정과 iOS 앱스토어 심사(평균 1~3일) 일정 명시 반영
+
+■ 비콘 연동 접근법
+- Flutter 기반 BLE 근거리 탐색 앱(Connectin)을 베트남 시장 상용 배포한 경험 보유
+- iOS Region Monitoring, Android Foreground Service 백그라운드 스캔 안정화 노하우
+- iOS 14+ 정밀 위치 권한, Android 12+ BLUETOOTH_SCAN 런타임 권한 검증된 패턴 적용
+- iBeacon/Eddystone 표준 비콘(Estimote, Kontakt.io) 호환성 + 단말기 선정 어드바이스 제공
+
+■ 실내 지도 구현 방안
+- 단순 최근접 비콘 매칭이 아닌 다중 비콘 RSSI 가중 평균 또는 Trilateration 단계 적용
+- 1단계(최근접 매칭) → 2단계(가중 평균) → 3단계(칼만 필터 떨림 보정) 점진적 정확도 향상
+- 실내 지도 SVG/Vector 렌더링으로 줌·팬 시 60fps 유지
+- 현장 캘리브레이션 단계 별도 확보 — TX Power 튜닝, RSSI-거리 환산 계수 측정
+
+■ 인앱 결제 연동 접근법
+- Flutter 운세 앱(Fortune App) IAP 통합 상용 배포 경험 보유
+- in_app_purchase 패키지 기반 iOS/Android 단일 코드베이스
+- Google Play Developer API / App Store Server API 영수증 서버 검증 호출
+- 결제 실패·환불·구독 만료 등 엣지 케이스 처리 패턴 확보
+- 샌드박스 결제 검증 시나리오 제공
+
+■ 작업 일정
+
+[Phase 1: 분석·셋업] Day 1–5
+- 백엔드 API 명세서·화면 설계서·디자인 원본 검토, 비콘 단말기 어드바이스, 프로젝트 셋업
+
+[Phase 2: 회원·지도/측위 핵심] Day 6–20
+- 회원/로그인/다국어, GPS 실외 지도, BLE 비콘 측위, 실내 지도 마커·가이드 라인
+
+[Phase 3: 부스·알림·챗봇 UI] Day 21–30
+- 부스 목록/상세, 비콘 근접 자동 팝업, TTS 음성 안내, FCM/APNS 푸시, 챗봇 채팅 UI
+
+[Phase 4: 결제 + 현장 캘리브레이션] Day 31–38
+- IAP 통합·영수증 검증, 비콘 현장 신호 캘리브레이션·간섭 최소화 튜닝, 통합 테스트
+
+[Phase 5: QA + 스토어 배포] Day 39–45
+- 기기 호환성 QA, 앱스토어/플레이스토어 빌드·심사 대응, 가이드 문서 작성
+
+■ 마일스톤 및 산출물
+- M1(Day 5): API 검토 보고서 + 비콘 단말기 비교 자료
+- M2(Day 20): 회원/지도/BLE 측위 alpha 빌드
+- M3(Day 30): 챗봇·푸시 포함 beta 빌드 (TestFlight 배포)
+- M4(Day 38): 결제 통합 + 현장 캘리브레이션 결과 리포트
+- M5(Day 45): 스토어 출시 + 비콘·빌드 가이드 문서 + 소스 이관
+
+■ 미팅 시 협의 필요 사항
+- 지도 API 최종 선정 (카카오/네이버/구글 — 비용·기능·실내 지도 호환성 검토)
+- 비콘 단말기 모델·수량·간격 (전시장 면적 기반 권장안 제시)
+- 결제 상품 카탈로그 구조 (사용권 종류, 가격, 갱신 모델)
+- 다국어 지원 범위 (한/영 최소 + 추가 언어 여부)
+- 챗봇 API 인터페이스 사양 (REST 단발 vs 스트리밍, 인증 방식)
+- 고도화 프로젝트 예정 사항 — 1차 프로젝트 범위·인터페이스 협의
+
+---
+
+<유사 프로젝트 진행 경험>
+
+▶ Connectin — 디지털 명함 & 네트워킹 플랫폼 (2025.05~2025.08, 3개월)
+- 프로젝트 유형: B2B 플랫폼 / Flutter + BLE 근거리 탐색
+- 핵심 기능: BLE 근거리 명함 자동 발견·교환, OCR 명함 스캔, Signal Protocol E2E 암호화, 12 마이크로서비스
+- 유사점: BLE 광고 패킷 파싱, RSSI 거리 추정, iOS/Android 권한 처리, 백그라운드 스캔 안정화 그대로 적용 가능
+- 기술 스택: Flutter, Dart, BLE, Next.js, Express, PostgreSQL, Signal Protocol
+
+▶ Fortune App — 사주 기반 운세 앱 (2024.07~2024.09, 3개월)
+- 프로젝트 유형: B2C 앱 / Flutter + 인앱 결제 + Firebase
+- 핵심 기능: IAP 통합, 자체 광고 SDK, Google/Apple SSO, Firebase Auth/Analytics/FCM, 한/영 다국어, 포인트 게이미피케이션
+- 유사점: in_app_purchase 통합 + 영수증 검증, Flutter+BLoC+Retrofit 표준 아키텍처, FCM 푸시 수신 처리
+- 기술 스택: Flutter 3.22, in_app_purchase, Firebase, BLoC/Cubit, Retrofit+Dio, AutoRoute, GetIt+Injectable
+
+▶ Calendar Share — 소셜 캘린더 앱 (2025.01~, MVP)
+- 프로젝트 유형: B2C 앱 / Flutter 멀티 스크린
+- 핵심 기능: Flutter 3.27, 듀얼 백엔드(Firebase+Supabase), QR 오프라인 디스커버리, 7종 알림, 45+ 스크린
+- 유사점: Flutter 다화면 앱 상용화(45+ 스크린), 지도 마커 + 위치 기반 기능, 푸시/앱 내 알림 통합 처리
+- 기술 스택: Flutter 3.27, Firebase, Supabase, Provider, QR Scanner, FCM
+
+---
+
+<사용 기술과 툴>
+
+▶ 개발 기술
+- Flutter 3.x, Dart
+- flutter_blue_plus, flutter_beacon (BLE 비콘 연동)
+- in_app_purchase (Google Play Billing + Apple StoreKit)
+- kakao_map_plugin / naver_map_plugin / google_maps_flutter (지도 — 1차 미팅 시 선정)
+- geolocator (GPS), flutter_tts (음성 안내)
+- firebase_messaging, flutter_local_notifications (FCM/APNS)
+- dio + retrofit (REST 통신), flutter_bloc (상태관리)
+- intl (다국어 처리), flutter_secure_storage (토큰 보관)
+
+▶ 개발 도구 및 인프라
+- 버전 관리: GitHub (private)
+- CI/CD: GitHub Actions (iOS Fastlane + Android Gradle 빌드)
+- 배포: TestFlight + Firebase App Distribution (단계별 beta), App Store + Play Store
+- 컨테이너: 해당 없음 (모바일 앱)
+
+▶ 커뮤니케이션
+- 일일 진행 공유: Slack 또는 카카오톡
+- 주간 미팅: Zoom / Google Meet
+- 문서 공유: Notion 또는 Google Docs
+- 이슈 트래킹: GitHub Issues
+```
+
+### 6-6. 관련 포트폴리오 추천
+1. **Connectin** — Flutter + BLE 근거리 탐색 상용 배포 경험 (본 프로젝트 비콘 핵심 매칭)
+2. **Fortune App** — Flutter + 인앱 결제(IAP) + Firebase 푸시 + 다국어 (결제·푸시·다국어 매칭)
+3. **Calendar Share** — Flutter 3.27 멀티 스크린(45+) + 지도 마커 + FCM (대규모 화면 운영 경험)
